@@ -1,0 +1,515 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0351ACFEE3BB96A42054C173 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D949513006A9CBDFA8E5ECAE /* Assets.xcassets */; };
+		03A4AE2E0CBC1968DE12097D /* SRPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3376E3CBFCF3C52BFFE9BC13 /* SRPClient.swift */; };
+		0DD740E3F02A11160187F411 /* PTPClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7876C84F2516D363B7009F7A /* PTPClock.swift */; };
+		0EB1CAA94A715E67B6DF5743 /* FairPlaySetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB928EEEB0BB939EB371429E /* FairPlaySetup.swift */; };
+		16499F4703B3BC423478E5F0 /* DACPRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA09E4BA91C746FD5E64EA6D /* DACPRemote.swift */; };
+		2E8BBDE416B192A9BD72B1AA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23242D858F1BAD811AA192E7 /* SettingsView.swift */; };
+		3A261A0E924EF17DA377B124 /* MenuPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2902FAAB9A893071AACA28F9 /* MenuPanel.swift */; };
+		4507E35049319A722626FAD5 /* AACDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF429572E611A756C20E17C7 /* AACDecoder.swift */; };
+		548CC2483438C4C2DE4A180A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0E7A968FBA7E745E46BC28 /* AppModel.swift */; };
+		623BE6D066A4A08A21BEE10B /* TCPServerSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC3F8A34A0AC14A006F0A9C /* TCPServerSocket.swift */; };
+		7555D91E64201F8DFB09FCB4 /* AirPlay2Sender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A58E95CFCEFF2394B35B697 /* AirPlay2Sender.swift */; };
+		7592D8985A22A0A0D3C7EB95 /* StreamServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5326FAF581CD9404B2DB3467 /* StreamServer.swift */; };
+		7C67C02726558386D08A6698 /* SonosClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC10C845B783750984202763 /* SonosClient.swift */; };
+		837145BF7B9C38134A8FFAF0 /* UDPSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59C05539A969572ED67BF8E6 /* UDPSocket.swift */; };
+		87E017AC692824D275179579 /* ALACDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D88090D4BE46D23B2A73DBA /* ALACDecoder.swift */; };
+		8A0320CA211B3F90C350964B /* RAOPKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71535B341AA0C2813A2EF74C /* RAOPKey.swift */; };
+		8D1319E350066B9F61D3F556 /* AirPlay2Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9A5446D307C81D2BACBCC72 /* AirPlay2Server.swift */; };
+		C249DB7FE497F9256C1A25CF /* BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFE5181AFEC8818758158DA /* BuildInfo.swift */; };
+		CF1205308F7B76F082AF0063 /* rSonosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7DDF861E040D6C23D83B08 /* rSonosApp.swift */; };
+		D3AE758D32A3A0C59A61CFB2 /* RAOPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D715382E4531872574985D71 /* RAOPServer.swift */; };
+		D9FEE7B1CE8C19A533232C71 /* WebControlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547B6FA81122CDBADB3018FA /* WebControlServer.swift */; };
+		DF72C25D810995547925D4B1 /* SRP.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF2791CBBE1D1DB794F2443 /* SRP.swift */; };
+		ECF107ABDC53B7E4FE8E4886 /* WebPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654D966998A29EDD1089F2B8 /* WebPage.swift */; };
+		F7AB7E3AF3CEB98CE47B556C /* GroupRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 166ED17C879E90A70B9558D7 /* GroupRelay.swift */; };
+		FF130B8B2D80EE0AE1E997E8 /* HAPPairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = E07BB3259BD674F690645E62 /* HAPPairing.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D88090D4BE46D23B2A73DBA /* ALACDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALACDecoder.swift; sourceTree = "<group>"; };
+		166ED17C879E90A70B9558D7 /* GroupRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupRelay.swift; sourceTree = "<group>"; };
+		17A91613AC3BD5E3BF348A80 /* rSonos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = rSonos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		23242D858F1BAD811AA192E7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		2902FAAB9A893071AACA28F9 /* MenuPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPanel.swift; sourceTree = "<group>"; };
+		3376E3CBFCF3C52BFFE9BC13 /* SRPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRPClient.swift; sourceTree = "<group>"; };
+		5326FAF581CD9404B2DB3467 /* StreamServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamServer.swift; sourceTree = "<group>"; };
+		547B6FA81122CDBADB3018FA /* WebControlServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebControlServer.swift; sourceTree = "<group>"; };
+		59C05539A969572ED67BF8E6 /* UDPSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UDPSocket.swift; sourceTree = "<group>"; };
+		654D966998A29EDD1089F2B8 /* WebPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPage.swift; sourceTree = "<group>"; };
+		6A58E95CFCEFF2394B35B697 /* AirPlay2Sender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlay2Sender.swift; sourceTree = "<group>"; };
+		6F0E7A968FBA7E745E46BC28 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		71535B341AA0C2813A2EF74C /* RAOPKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAOPKey.swift; sourceTree = "<group>"; };
+		7876C84F2516D363B7009F7A /* PTPClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPClock.swift; sourceTree = "<group>"; };
+		BA7DDF861E040D6C23D83B08 /* rSonosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = rSonosApp.swift; sourceTree = "<group>"; };
+		BCFE5181AFEC8818758158DA /* BuildInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildInfo.swift; sourceTree = "<group>"; };
+		CA09E4BA91C746FD5E64EA6D /* DACPRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DACPRemote.swift; sourceTree = "<group>"; };
+		CCC3F8A34A0AC14A006F0A9C /* TCPServerSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPServerSocket.swift; sourceTree = "<group>"; };
+		CDF2791CBBE1D1DB794F2443 /* SRP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRP.swift; sourceTree = "<group>"; };
+		D715382E4531872574985D71 /* RAOPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAOPServer.swift; sourceTree = "<group>"; };
+		D949513006A9CBDFA8E5ECAE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E07BB3259BD674F690645E62 /* HAPPairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HAPPairing.swift; sourceTree = "<group>"; };
+		EC10C845B783750984202763 /* SonosClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosClient.swift; sourceTree = "<group>"; };
+		F9A5446D307C81D2BACBCC72 /* AirPlay2Server.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlay2Server.swift; sourceTree = "<group>"; };
+		FB928EEEB0BB939EB371429E /* FairPlaySetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FairPlaySetup.swift; sourceTree = "<group>"; };
+		FF429572E611A756C20E17C7 /* AACDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AACDecoder.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1D61A69DAAC76A3A33E0DB9E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				2902FAAB9A893071AACA28F9 /* MenuPanel.swift */,
+				23242D858F1BAD811AA192E7 /* SettingsView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		2B9BDBF0D735E8511461A9EE /* Sonos */ = {
+			isa = PBXGroup;
+			children = (
+				EC10C845B783750984202763 /* SonosClient.swift */,
+				5326FAF581CD9404B2DB3467 /* StreamServer.swift */,
+			);
+			path = Sonos;
+			sourceTree = "<group>";
+		};
+		3241B01E82D73F5713F7F877 /* Net */ = {
+			isa = PBXGroup;
+			children = (
+				CCC3F8A34A0AC14A006F0A9C /* TCPServerSocket.swift */,
+				59C05539A969572ED67BF8E6 /* UDPSocket.swift */,
+			);
+			path = Net;
+			sourceTree = "<group>";
+		};
+		3C7D08F8688E20E918968DFE = {
+			isa = PBXGroup;
+			children = (
+				97756CFD88CE8A5F78769FC4 /* rSonos */,
+				BD78121D199D340D9EA3359D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		741EE8BFE545F662B885688D /* AirPlay1 */ = {
+			isa = PBXGroup;
+			children = (
+				CA09E4BA91C746FD5E64EA6D /* DACPRemote.swift */,
+				71535B341AA0C2813A2EF74C /* RAOPKey.swift */,
+				D715382E4531872574985D71 /* RAOPServer.swift */,
+			);
+			path = AirPlay1;
+			sourceTree = "<group>";
+		};
+		94EE6C74FA40A7C2F446B1F2 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				FF429572E611A756C20E17C7 /* AACDecoder.swift */,
+				0D88090D4BE46D23B2A73DBA /* ALACDecoder.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		97756CFD88CE8A5F78769FC4 /* rSonos */ = {
+			isa = PBXGroup;
+			children = (
+				D949513006A9CBDFA8E5ECAE /* Assets.xcassets */,
+				741EE8BFE545F662B885688D /* AirPlay1 */,
+				FEA5535C421D8DE6B20616CD /* AirPlay2 */,
+				C14B86D28D1369BCC0954E88 /* App */,
+				94EE6C74FA40A7C2F446B1F2 /* Audio */,
+				B5204C03B54BD011C0C42693 /* Model */,
+				3241B01E82D73F5713F7F877 /* Net */,
+				2B9BDBF0D735E8511461A9EE /* Sonos */,
+				1D61A69DAAC76A3A33E0DB9E /* UI */,
+				993A0D8D9751A186AD8175BB /* Web */,
+			);
+			path = rSonos;
+			sourceTree = "<group>";
+		};
+		993A0D8D9751A186AD8175BB /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				547B6FA81122CDBADB3018FA /* WebControlServer.swift */,
+				654D966998A29EDD1089F2B8 /* WebPage.swift */,
+			);
+			path = Web;
+			sourceTree = "<group>";
+		};
+		B5204C03B54BD011C0C42693 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				6F0E7A968FBA7E745E46BC28 /* AppModel.swift */,
+				166ED17C879E90A70B9558D7 /* GroupRelay.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		BD78121D199D340D9EA3359D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				17A91613AC3BD5E3BF348A80 /* rSonos.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C14B86D28D1369BCC0954E88 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BCFE5181AFEC8818758158DA /* BuildInfo.swift */,
+				BA7DDF861E040D6C23D83B08 /* rSonosApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FEA5535C421D8DE6B20616CD /* AirPlay2 */ = {
+			isa = PBXGroup;
+			children = (
+				6A58E95CFCEFF2394B35B697 /* AirPlay2Sender.swift */,
+				F9A5446D307C81D2BACBCC72 /* AirPlay2Server.swift */,
+				FB928EEEB0BB939EB371429E /* FairPlaySetup.swift */,
+				E07BB3259BD674F690645E62 /* HAPPairing.swift */,
+				7876C84F2516D363B7009F7A /* PTPClock.swift */,
+				CDF2791CBBE1D1DB794F2443 /* SRP.swift */,
+				3376E3CBFCF3C52BFFE9BC13 /* SRPClient.swift */,
+			);
+			path = AirPlay2;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2EC1934947C2ADA21871A820 /* rSonos */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41759E9849FC14E2F7CD789E /* Build configuration list for PBXNativeTarget "rSonos" */;
+			buildPhases = (
+				CAF31D8F288EF0B15B78DC2B /* Sources */,
+				ACAB2141133C5A5EB8BD9B33 /* Resources */,
+				13B8B0D1A55B09E5D1BF1658 /* Numéro de build */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = rSonos;
+			packageProductDependencies = (
+			);
+			productName = rSonos;
+			productReference = 17A91613AC3BD5E3BF348A80 /* rSonos.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C700E5F8CE09FB0883B64602 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2EC1934947C2ADA21871A820 = {
+						DevelopmentTeam = JY24347UPR;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 98B7C123B1D8627249C5C2F2 /* Build configuration list for PBXProject "rSonos" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3C7D08F8688E20E918968DFE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BD78121D199D340D9EA3359D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2EC1934947C2ADA21871A820 /* rSonos */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ACAB2141133C5A5EB8BD9B33 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0351ACFEE3BB96A42054C173 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		13B8B0D1A55B09E5D1BF1658 /* Numéro de build */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Numéro de build";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Incrémente le numéro de build quand les sources ont changé (voir Scripts/build-number.sh).\n/bin/sh \"${PROJECT_DIR}/Scripts/build-number.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CAF31D8F288EF0B15B78DC2B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4507E35049319A722626FAD5 /* AACDecoder.swift in Sources */,
+				87E017AC692824D275179579 /* ALACDecoder.swift in Sources */,
+				7555D91E64201F8DFB09FCB4 /* AirPlay2Sender.swift in Sources */,
+				8D1319E350066B9F61D3F556 /* AirPlay2Server.swift in Sources */,
+				548CC2483438C4C2DE4A180A /* AppModel.swift in Sources */,
+				C249DB7FE497F9256C1A25CF /* BuildInfo.swift in Sources */,
+				16499F4703B3BC423478E5F0 /* DACPRemote.swift in Sources */,
+				0EB1CAA94A715E67B6DF5743 /* FairPlaySetup.swift in Sources */,
+				F7AB7E3AF3CEB98CE47B556C /* GroupRelay.swift in Sources */,
+				FF130B8B2D80EE0AE1E997E8 /* HAPPairing.swift in Sources */,
+				3A261A0E924EF17DA377B124 /* MenuPanel.swift in Sources */,
+				0DD740E3F02A11160187F411 /* PTPClock.swift in Sources */,
+				8A0320CA211B3F90C350964B /* RAOPKey.swift in Sources */,
+				D3AE758D32A3A0C59A61CFB2 /* RAOPServer.swift in Sources */,
+				DF72C25D810995547925D4B1 /* SRP.swift in Sources */,
+				03A4AE2E0CBC1968DE12097D /* SRPClient.swift in Sources */,
+				2E8BBDE416B192A9BD72B1AA /* SettingsView.swift in Sources */,
+				7C67C02726558386D08A6698 /* SonosClient.swift in Sources */,
+				7592D8985A22A0A0D3C7EB95 /* StreamServer.swift in Sources */,
+				623BE6D066A4A08A21BEE10B /* TCPServerSocket.swift in Sources */,
+				837145BF7B9C38134A8FFAF0 /* UDPSocket.swift in Sources */,
+				D9FEE7B1CE8C19A533232C71 /* WebControlServer.swift in Sources */,
+				ECF107ABDC53B7E4FE8E4886 /* WebPage.swift in Sources */,
+				CF1205308F7B76F082AF0063 /* rSonosApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		26191B78E74277B117D20B2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = rSonos;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "rSonos se déclare comme récepteur AirPlay sur le réseau local et envoie le son à vos enceintes Sonos.";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.epalzeolithe.rSonos;
+				PRODUCT_NAME = rSonos;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		2E55164A90FC1A9283E62BB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = rSonos;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "rSonos se déclare comme récepteur AirPlay sur le réseau local et envoie le son à vos enceintes Sonos.";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.epalzeolithe.rSonos;
+				PRODUCT_NAME = rSonos;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		6416A37DEB5BCDD94970D080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JY24347UPR;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BE6A335E6A642918A6FA9100 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JY24347UPR;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		41759E9849FC14E2F7CD789E /* Build configuration list for PBXNativeTarget "rSonos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26191B78E74277B117D20B2C /* Debug */,
+				2E55164A90FC1A9283E62BB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98B7C123B1D8627249C5C2F2 /* Build configuration list for PBXProject "rSonos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6416A37DEB5BCDD94970D080 /* Debug */,
+				BE6A335E6A642918A6FA9100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C700E5F8CE09FB0883B64602 /* Project object */;
+}
