@@ -17,7 +17,6 @@ final class AppModel {
     var prefill: Double { didSet { save(prefill, "prefill") } }
     /// Mode AirPlay 2 : délai entre l'envoi d'un échantillon et sa restitution (s).
     var latencyAirPlay2: Double { didSet { save(latencyAirPlay2, "latencyAirPlay2") } }
-    var latencyHybrid: Double { didSet { save(latencyHybrid, "latencyHybrid") } }
     var refreshTitleOnSkip: Bool { didSet { save(refreshTitleOnSkip, "refreshTitleOnSkip") } }
 
     var launchAtLogin = SMAppService.mainApp.status == .enabled {
@@ -64,7 +63,6 @@ final class AppModel {
         nameSuffix = d.string(forKey: "nameSuffix") ?? " (rSonos)"
         prefill = d.object(forKey: "prefill") == nil ? 0.4 : d.double(forKey: "prefill")
         latencyAirPlay2 = d.object(forKey: "latencyAirPlay2") == nil ? 2.0 : d.double(forKey: "latencyAirPlay2")
-        latencyHybrid = d.object(forKey: "latencyHybrid") == nil ? 2.0 : d.double(forKey: "latencyHybrid")
         refreshTitleOnSkip = d.object(forKey: "refreshTitleOnSkip") == nil ? true : d.bool(forKey: "refreshTitleOnSkip")
         let p = d.integer(forKey: "webPort")
         webPort = p > 0 && p < 65536 ? UInt16(p) : 7580

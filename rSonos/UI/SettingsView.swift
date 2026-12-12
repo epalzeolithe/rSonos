@@ -70,7 +70,6 @@ private struct AudioSettings: View {
             }
             Section {
                 slider("Latence en mode AirPlay 2", value: $model.latencyAirPlay2, in: 0.1...3)
-                slider("Latence en mode Hybride", value: $model.latencyHybrid, in: 0.5...3)
             } header: {
                 Text("Envoi AirPlay 2")
             } footer: {

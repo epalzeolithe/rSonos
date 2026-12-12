@@ -1,7 +1,7 @@
 # rSonos
 
 Relais AirPlay pour enceintes Sonos : application **macOS** (SwiftUI, macOS 26+, sans dépendance externe) qui vit
-dans la barre des menus. Chaque groupe Sonos du réseau apparaît dans le menu AirPlay des appareils Apple sous le nom
+dans la barre des menus et dispose d'une fenêtre principale (icône dans le Dock tant qu'elle est ouverte). Chaque groupe Sonos du réseau apparaît dans le menu AirPlay des appareils Apple sous le nom
 « *Groupe* (rSonos) » ; ce qu'on y lit sort sur le groupe correspondant.
 
 - Bundle : `com.epalzeolithe.rSonos` — projet `rSonos.xcodeproj`, schéma `rSonos`.
@@ -20,10 +20,9 @@ passer par le Mac : AirPlay 1, contrôle centralisé et page web, volume plafonn
 |---|---|---|---|---|
 | **AirPlay 1** (par défaut) | RAOP, ALAC | flux HTTP **WAV** | 16 bits / 44,1 kHz sans perte | ≈ 0,5 s |
 | **AirPlay 2** | AirPlay 2 « buffered » (AAC) | AirPlay 2 direct | AAC de l'appareil, sans réencodage destructif | réglage 2 s |
-| **Hybride** | RAOP, ALAC | AirPlay 2 direct | sans perte | réglage 2 s |
 
 La latence « mesurée » du mode AirPlay 1 est l'écart entre l'envoi du son et la position annoncée par l'enceinte :
-ce n'est pas une mesure acoustique. En AirPlay 2 et Hybride, la connexion à l'enceinte prend en plus 1,6 à 5 s au
+ce n'est pas une mesure acoustique. En AirPlay 2, la connexion à l'enceinte prend en plus 1,6 à 5 s au
 début de la première lecture. La session reste ensuite ouverte 5 minutes (l'enceinte affiche
 AirPlay en pause) : les lectures suivantes démarrent sans cette attente.
 
@@ -36,7 +35,7 @@ moins de 0,5 s.
 - Le volume de l'appareil (-30…0 dB) pilote le volume du groupe Sonos (0 à « Volume maximal »).
 - AirPlay 1 : l'app Sonos reçoit titre, artiste et pochette au démarrage du flux. À un changement de piste manuel,
   le flux est relancé pour les actualiser (option) ; à un enchaînement automatique, l'app Sonos garde l'ancien titre.
-- AirPlay 2 et Hybride : titre, artiste et pochette sont mis à jour sans coupure.
+- AirPlay 2 : titre, artiste et pochette sont mis à jour sans coupure.
 - Une pause de plus de 1,2 s arrête l'enceinte en AirPlay 1. Une pause demandée sur l'enceinte est renvoyée à
   l'appareil (télécommande DACP).
 
@@ -62,7 +61,7 @@ Ports : RTSP 7500+n et flux 7600+n (un couple par groupe), page web 7580, horlog
 Les deux outils jouent une tonalité **sur les vraies enceintes** : vérifier qu'elles sont libres.
 
 ```sh
-# AirPlay 1 (modes AirPlay 1 et Hybride) ; --pause, --skip
+# AirPlay 1 (mode AirPlay 1) ; --pause, --skip
 python3 Scripts/test_raop.py 7500 --seconds 8 --db -28
 
 # AirPlay 2
@@ -71,7 +70,7 @@ DUREE=8 /tmp/test_airplay2 127.0.0.1 7500 --aac --skip
 ```
 
 Le mode d'un groupe peut être imposé au lancement :
-`rSonos.app/Contents/MacOS/rSonos -mode.<UUID du coordinateur> airplay1|airplay2|hybrid`.
+`rSonos.app/Contents/MacOS/rSonos -mode.<UUID du coordinateur> airplay1|airplay2`.
 
 ## Limites
 

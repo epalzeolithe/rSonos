@@ -4,25 +4,22 @@ import Observation
 
 /// Chemin du son entre l'appareil Apple et le groupe Sonos.
 nonisolated enum RelayMode: String, CaseIterable, Identifiable {
-    case airplay1, airplay2, hybrid
+    case airplay1, airplay2
 
     var id: String { rawValue }
     var label: String {
         switch self {
         case .airplay1: "AirPlay 1"
         case .airplay2: "AirPlay 2"
-        case .hybrid: "Hybride"
         }
     }
     var explanation: String {
         switch self {
         case .airplay1: "Réception AirPlay 1 sans perte, envoi en flux WAV sans perte."
         case .airplay2: "Réception et envoi directs en AirPlay 2 (l'iPhone envoie en AAC)."
-        case .hybrid: "Réception AirPlay 1 sans perte, envoi direct en AirPlay 2."
         }
     }
-    var receivesAirPlay2: Bool { self == .airplay2 }
-    var sendsAirPlay2: Bool { self != .airplay1 }
+    var usesAirPlay2: Bool { self == .airplay2 }
 }
 
 /// Un relais AirPlay → un groupe Sonos : récepteur annoncé sous le nom du groupe, sortie vers l'enceinte,
@@ -151,7 +148,7 @@ final class GroupRelay: Identifiable {
         let n = receiverName
         announced = (n, mode)
         state = .starting
-        if mode.receivesAirPlay2 {
+        if mode.usesAirPlay2 {
             updateLead()
             engine.server2.start(name: n, deviceID: deviceID, port: port)
         } else {
@@ -165,7 +162,7 @@ final class GroupRelay: Identifiable {
         guard let a = announced, a.name != receiverName || a.mode != mode else { return }
         if streaming { sessionEnded() }
         dropSender()
-        if a.mode.receivesAirPlay2 { engine.server2.stop() } else { engine.server.stop() }
+        if a.mode.usesAirPlay2 { engine.server2.stop() } else { engine.server.stop() }
         startReceiver()
     }
 
@@ -198,7 +195,7 @@ final class GroupRelay: Identifiable {
     }
 
     fileprivate func receiverState(_ st: RAOPServer.State, airplay2: Bool) {
-        guard mode.receivesAirPlay2 == airplay2, announced != nil else { return }
+        guard mode.usesAirPlay2 == airplay2, announced != nil else { return }
         switch st {
         case .stopped: state = .stopped
         case .starting: state = .starting
@@ -211,7 +208,7 @@ final class GroupRelay: Identifiable {
 
     /// L'émetteur s'apprête à jouer : on ouvre déjà la liaison AirPlay 2, qui demande une à deux secondes.
     fileprivate func preparing(client: String) {
-        guard mode.sendsAirPlay2, !streaming, engine.sender == nil else { return }
+        guard mode.usesAirPlay2, !streaming, engine.sender == nil else { return }
         connectSender()
         senderTimeout?.cancel()
         senderTimeout = Task {
@@ -228,7 +225,7 @@ final class GroupRelay: Identifiable {
         sonosTakenOver = false; sonosStarted = false; stoppedPolls = 0
         lastFlush = .distantPast
         append("Lecture depuis \(client)")
-        if mode.sendsAirPlay2 {
+        if mode.usesAirPlay2 {
             if engine.sender == nil { connectSender() } else if senderKept { reuseSender() }
             return
         }
@@ -250,7 +247,7 @@ final class GroupRelay: Identifiable {
         if wasStreaming { append("Lecture terminée") }
         if engine.sender != nil { keepSenderWarm(); return }
         let stats = engine.stream.stats
-        if wasStreaming, !mode.sendsAirPlay2 {
+        if wasStreaming, !mode.usesAirPlay2 {
             append(String(format: "Flux : %d coupure(s), %.2f s rattrapées", stats.underruns, stats.dropped))
         }
         engine.stream.end()
@@ -308,7 +305,7 @@ final class GroupRelay: Identifiable {
 
     /// Changement de piste manuel : l'app Sonos n'apprend un nouveau titre qu'en relançant le flux.
     private func refreshSonosTitle() {
-        guard model?.refreshTitleOnSkip == true, !mode.sendsAirPlay2, streaming, !paused, sonosStarted,
+        guard model?.refreshTitleOnSkip == true, !mode.usesAirPlay2, streaming, !paused, sonosStarted,
               Date().timeIntervalSince(lastFlush) < 4, title != nil, title != shownTitle else { return }
         refreshTask?.cancel()
         refreshTask = Task {
@@ -349,7 +346,7 @@ final class GroupRelay: Identifiable {
     private func connectSender() {
         guard engine.sender == nil, let model else { return }
         let target = ip
-        let sender = AirPlay2Sender(host: target, latency: mode == .airplay2 ? model.latencyAirPlay2 : model.latencyHybrid)
+        let sender = AirPlay2Sender(host: target, latency: model.latencyAirPlay2)
         sender.log = { [weak self] t in Task { @MainActor in self?.append(t) } }
         sender.onLost = { [weak self, weak sender] in
             Task { @MainActor in
@@ -409,7 +406,7 @@ final class GroupRelay: Identifiable {
     /// Reprend la session gardée, sauf si l'enceinte est passée à autre chose ou si la latence réglée a changé.
     private func reuseSender() {
         guard let sender = engine.sender, let model else { return }
-        guard sender.latency == (mode == .airplay2 ? model.latencyAirPlay2 : model.latencyHybrid),
+        guard sender.latency == (model.latencyAirPlay2),
               let expected = warmURI, let target = playingIP else {
             dropSender(); connectSender(); return
         }
@@ -461,7 +458,7 @@ final class GroupRelay: Identifiable {
             }
         } else if wasPaused {
             pauseTask?.cancel()
-            guard !mode.sendsAirPlay2 else {
+            guard !mode.usesAirPlay2 else {
                 if engine.sender == nil { connectSender() }
                 return
             }

@@ -5,6 +5,14 @@ struct rSonosApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
 
     var body: some Scene {
+        Window("rSonos", id: "main") {
+            MainWindow()
+                .environment(appDelegate.model)
+                .frame(minWidth: 700, minHeight: 380)
+        }
+        .defaultSize(width: 760, height: 560)
+        .defaultLaunchBehavior(.presented)
+
         MenuBarExtra {
             MenuPanel()
                 .environment(appDelegate.model)
@@ -27,6 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         signal(SIGPIPE, SIG_IGN)
         model.launch()
+        DockIcon.install()
     }
 
     /// Avant de quitter, on arrête les enceintes qui jouent encore nos flux.
@@ -45,7 +54,7 @@ private struct MenuBarIcon: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Image(systemName: model.playingCount > 0 ? "hifispeaker.2.fill" : "hifispeaker.2")
+        Image(nsImage: model.playingCount > 0 ? MenuBarImage.playing : MenuBarImage.idle)
             .accessibilityLabel("rSonos")
     }
 }

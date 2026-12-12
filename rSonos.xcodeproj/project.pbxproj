@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00A8C0303A7512DADD056B82 /* DockIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15F67419BE0AAE939602C3C9 /* DockIcon.swift */; };
 		0351ACFEE3BB96A42054C173 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D949513006A9CBDFA8E5ECAE /* Assets.xcassets */; };
 		03A4AE2E0CBC1968DE12097D /* SRPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3376E3CBFCF3C52BFFE9BC13 /* SRPClient.swift */; };
 		0DD740E3F02A11160187F411 /* PTPClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7876C84F2516D363B7009F7A /* PTPClock.swift */; };
@@ -25,17 +26,20 @@
 		8A0320CA211B3F90C350964B /* RAOPKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71535B341AA0C2813A2EF74C /* RAOPKey.swift */; };
 		8D1319E350066B9F61D3F556 /* AirPlay2Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9A5446D307C81D2BACBCC72 /* AirPlay2Server.swift */; };
 		C249DB7FE497F9256C1A25CF /* BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFE5181AFEC8818758158DA /* BuildInfo.swift */; };
+		CCA63CBA449A6F2A4BE43178 /* MenuBarImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 814D59ACF5434141C0ED0D78 /* MenuBarImage.swift */; };
 		CF1205308F7B76F082AF0063 /* rSonosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7DDF861E040D6C23D83B08 /* rSonosApp.swift */; };
 		D3AE758D32A3A0C59A61CFB2 /* RAOPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D715382E4531872574985D71 /* RAOPServer.swift */; };
 		D9FEE7B1CE8C19A533232C71 /* WebControlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547B6FA81122CDBADB3018FA /* WebControlServer.swift */; };
 		DF72C25D810995547925D4B1 /* SRP.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF2791CBBE1D1DB794F2443 /* SRP.swift */; };
 		ECF107ABDC53B7E4FE8E4886 /* WebPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654D966998A29EDD1089F2B8 /* WebPage.swift */; };
+		F12D513FD9E09459577B9B04 /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77B757ED602A90FA55614AD /* MainWindow.swift */; };
 		F7AB7E3AF3CEB98CE47B556C /* GroupRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 166ED17C879E90A70B9558D7 /* GroupRelay.swift */; };
 		FF130B8B2D80EE0AE1E997E8 /* HAPPairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = E07BB3259BD674F690645E62 /* HAPPairing.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0D88090D4BE46D23B2A73DBA /* ALACDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALACDecoder.swift; sourceTree = "<group>"; };
+		15F67419BE0AAE939602C3C9 /* DockIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockIcon.swift; sourceTree = "<group>"; };
 		166ED17C879E90A70B9558D7 /* GroupRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupRelay.swift; sourceTree = "<group>"; };
 		17A91613AC3BD5E3BF348A80 /* rSonos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = rSonos.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23242D858F1BAD811AA192E7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -49,6 +53,8 @@
 		6F0E7A968FBA7E745E46BC28 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		71535B341AA0C2813A2EF74C /* RAOPKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAOPKey.swift; sourceTree = "<group>"; };
 		7876C84F2516D363B7009F7A /* PTPClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPClock.swift; sourceTree = "<group>"; };
+		814D59ACF5434141C0ED0D78 /* MenuBarImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarImage.swift; sourceTree = "<group>"; };
+		B77B757ED602A90FA55614AD /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
 		BA7DDF861E040D6C23D83B08 /* rSonosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = rSonosApp.swift; sourceTree = "<group>"; };
 		BCFE5181AFEC8818758158DA /* BuildInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildInfo.swift; sourceTree = "<group>"; };
 		CA09E4BA91C746FD5E64EA6D /* DACPRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DACPRemote.swift; sourceTree = "<group>"; };
@@ -67,6 +73,9 @@
 		1D61A69DAAC76A3A33E0DB9E /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				15F67419BE0AAE939602C3C9 /* DockIcon.swift */,
+				B77B757ED602A90FA55614AD /* MainWindow.swift */,
+				814D59ACF5434141C0ED0D78 /* MenuBarImage.swift */,
 				2902FAAB9A893071AACA28F9 /* MenuPanel.swift */,
 				23242D858F1BAD811AA192E7 /* SettingsView.swift */,
 			);
@@ -286,9 +295,12 @@
 				548CC2483438C4C2DE4A180A /* AppModel.swift in Sources */,
 				C249DB7FE497F9256C1A25CF /* BuildInfo.swift in Sources */,
 				16499F4703B3BC423478E5F0 /* DACPRemote.swift in Sources */,
+				00A8C0303A7512DADD056B82 /* DockIcon.swift in Sources */,
 				0EB1CAA94A715E67B6DF5743 /* FairPlaySetup.swift in Sources */,
 				F7AB7E3AF3CEB98CE47B556C /* GroupRelay.swift in Sources */,
 				FF130B8B2D80EE0AE1E997E8 /* HAPPairing.swift in Sources */,
+				F12D513FD9E09459577B9B04 /* MainWindow.swift in Sources */,
+				CCA63CBA449A6F2A4BE43178 /* MenuBarImage.swift in Sources */,
 				3A261A0E924EF17DA377B124 /* MenuPanel.swift in Sources */,
 				0DD740E3F02A11160187F411 /* PTPClock.swift in Sources */,
 				8A0320CA211B3F90C350964B /* RAOPKey.swift in Sources */,

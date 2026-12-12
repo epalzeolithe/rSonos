@@ -19,7 +19,7 @@ h1{font-size:22px;margin:0}h2{font-size:18px;margin:0}
 .on{background:var(--ok)}.stream{background:var(--acc)}.pause{background:var(--warn)}.err{background:var(--ko)}
 button{font:inherit;padding:9px 16px;border-radius:10px;border:0;background:var(--bg);color:var(--fg);cursor:pointer}
 button.primary{background:var(--acc);color:#fff}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);padding:3px;border-radius:11px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--bg);padding:3px;border-radius:11px}
 .seg button{padding:7px;border-radius:9px;background:transparent}.seg button.sel{background:var(--card);font-weight:600}
 input[type=range]{flex:1;accent-color:var(--acc)}
 .np{display:flex;gap:12px;align-items:center}.np img{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--bg)}
@@ -32,7 +32,7 @@ details pre{max-height:240px;overflow:auto;font:12px ui-monospace,monospace;whit
 <div class="card"><details><summary>Journal</summary><pre id="log"></pre></details></div>
 </main><script>
 const $=i=>document.getElementById(i);let S=null,busy=false,dragging=false;
-const MODES=[['airplay1','AirPlay 1'],['airplay2','AirPlay 2'],['hybrid','Hybride']];
+const MODES=[['airplay1','AirPlay 1'],['airplay2','AirPlay 2']];
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 async function cmd(c){await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});refresh()}

@@ -5,6 +5,7 @@ struct MenuPanel: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openSettings) private var openSettings
     @Environment(\.openURL) private var openURL
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(spacing: 12) {
@@ -66,6 +67,7 @@ struct MenuPanel: View {
                 Button("Page web", systemImage: "globe") { openURL(model.webURL) }
                     .help(model.webURL.absoluteString)
             }
+            Button("Fenêtre", systemImage: "macwindow") { DockIcon.showMainWindow(openWindow) }
             Button("Réglages", systemImage: "gearshape") {
                 NSApp.activate()
                 openSettings()
