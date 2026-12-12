@@ -60,7 +60,7 @@ final class AppModel {
         let d = UserDefaults.standard
         autoStart = d.object(forKey: "autoStart") == nil ? true : d.bool(forKey: "autoStart")
         webEnabled = d.object(forKey: "webEnabled") == nil ? true : d.bool(forKey: "webEnabled")
-        nameSuffix = d.string(forKey: "nameSuffix") ?? " (rSonos)"
+        nameSuffix = d.string(forKey: "nameSuffix") ?? " (R)"
         prefill = d.object(forKey: "prefill") == nil ? 0.4 : d.double(forKey: "prefill")
         latencyAirPlay2 = d.object(forKey: "latencyAirPlay2") == nil ? 2.0 : d.double(forKey: "latencyAirPlay2")
         refreshTitleOnSkip = d.object(forKey: "refreshTitleOnSkip") == nil ? true : d.bool(forKey: "refreshTitleOnSkip")

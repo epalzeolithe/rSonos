@@ -2,7 +2,7 @@
 
 Relais AirPlay pour enceintes Sonos : application **macOS** (SwiftUI, macOS 26+, sans dépendance externe) qui vit
 dans la barre des menus et dispose d'une fenêtre principale (icône dans le Dock tant qu'elle est ouverte). Chaque groupe Sonos du réseau apparaît dans le menu AirPlay des appareils Apple sous le nom
-« *Groupe* (rSonos) » ; ce qu'on y lit sort sur le groupe correspondant.
+« *Groupe* (R) » ; ce qu'on y lit sort sur le groupe correspondant.
 
 - Bundle : `com.epalzeolithe.rSonos` — projet `rSonos.xcodeproj`, schéma `rSonos`.
 - Interface en français, numéro de build affiché dans le panneau, les réglages et la page web.
