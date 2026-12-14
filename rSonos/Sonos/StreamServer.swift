@@ -62,17 +62,23 @@ nonisolated final class StreamServer {
     private var artwork = Data()
     func setArtwork(_ data: Data) { queue.async { self.artwork = data } }
 
+    /// Sur la file du serveur : un `stopHTTP` encore en attente ne doit pas effacer l'écoute qu'on ouvre.
     func startHTTP() throws {
-        guard listener == nil else { return }
-        let params = NWParameters.tcp
-        params.allowLocalEndpointReuse = true
-        let l = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
-        l.newConnectionHandler = { [weak self] c in self?.accept(c) }
-        l.stateUpdateHandler = { [weak self] st in
-            if case .failed(let e) = st { self?.log?("Serveur de flux (port \(self?.port ?? 0)) : \(e.localizedDescription)") }
+        try queue.sync {
+            guard listener == nil else { return }
+            let params = NWParameters.tcp
+            params.allowLocalEndpointReuse = true
+            let l = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
+            l.newConnectionHandler = { [weak self] c in self?.accept(c) }
+            l.stateUpdateHandler = { [weak self, weak l] st in
+                guard let self, case .failed(let e) = st else { return }
+                self.log?("Serveur de flux (port \(self.port)) : \(e.localizedDescription)")
+                // Écoute perdue : le prochain démarrage du relais la rouvrira.
+                if let l, self.listener === l { l.cancel(); self.listener = nil }
+            }
+            l.start(queue: queue)
+            listener = l
         }
-        l.start(queue: queue)
-        listener = l
     }
 
     func stopHTTP() {

@@ -87,7 +87,7 @@ nonisolated final class AirPlay2Server {
                     guard let self, self.listener === l else { return }
                     try? self.listen(port: port, attempt: attempt + 1)
                 }
-            case .failed(let e): self.onState?(.failed(e.localizedDescription)); self.stop()
+            case .failed(let e): self.stopLocked(); self.onState?(.failed(e.localizedDescription))
             default: break
             }
         }

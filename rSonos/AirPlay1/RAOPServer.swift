@@ -53,9 +53,9 @@ nonisolated final class RAOPServer {
             stopLocked()
             delegate?.raopServerStateChanged(.starting)
             do {
+                try listen(port: port, deviceID: deviceID, name: name, attempt: 0)
                 let mac = deviceID.replacingOccurrences(of: ":", with: "")
                 register(name: "\(mac)@\(name)", port: port)
-                try listen(port: port, deviceID: deviceID, name: name, attempt: 0)
             } catch {
                 delegate?.raopServerStateChanged(.failed(error.localizedDescription))
             }
@@ -76,7 +76,7 @@ nonisolated final class RAOPServer {
                     guard let self, self.listener === l else { return }
                     try? self.listen(port: port, deviceID: deviceID, name: name, attempt: attempt + 1)
                 }
-            case .failed(let e): self.delegate?.raopServerStateChanged(.failed(e.localizedDescription)); self.stop()
+            case .failed(let e): self.stopLocked(); self.delegate?.raopServerStateChanged(.failed(e.localizedDescription))
             default: break
             }
         }
@@ -391,14 +391,16 @@ nonisolated final class RAOPSession {
 
     private func record(_ req: Request) {
         guard audioSocket != nil else { respond(req, status: "455 Method Not Valid in This State"); return }
+        let wasStreaming = streaming
         streaming = true
         resetBuffer()
+        timer?.cancel()
         let t = DispatchSource.makeTimerSource(queue: server.queue)
         t.schedule(deadline: .now() + .milliseconds(30), repeating: .milliseconds(30))
         t.setEventHandler { [weak self] in self?.checkGap() }
         t.resume(); timer = t
         respond(req, headers: [("Audio-Latency", "11025"), ("Session", "1")])
-        delegate?.raopSessionStarted(client: clientName)
+        if !wasStreaming { delegate?.raopSessionStarted(client: clientName) }
     }
 
     private func setParameter(_ req: Request) {

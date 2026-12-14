@@ -102,7 +102,7 @@ private struct GroupCard: View {
             HStack(spacing: 8) {
                 Image(systemName: "speaker.fill").foregroundStyle(.secondary)
                 Slider(value: Binding(get: { draggedVolume ?? Double(group.volume ?? 0) },
-                                      set: { draggedVolume = $0; group.setVolume(Int($0)) }),
+                                      set: { draggedVolume = $0; group.setVolume(Int($0.rounded())) }),
                        in: 0...100) { editing in
                     if !editing { draggedVolume = nil }
                 }

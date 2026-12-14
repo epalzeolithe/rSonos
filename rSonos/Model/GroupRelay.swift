@@ -275,7 +275,7 @@ final class GroupRelay: Identifiable {
             if delay > .zero { try? await Task.sleep(for: delay) }
             guard streaming else { return }
             let target = await SonosClient.coordinatorIP(for: ip)
-            guard let me = SonosClient.localIP(toward: target) else { sonosStatus = "Enceinte injoignable"; return }
+            guard let me = SonosClient.localIP(toward: target) else { sonosStatus = "Enceinte injoignable"; sonosStarted = false; return }
             playingIP = target
             let uri = "http://\(me):\(streamPort)\(engine.stream.path)"
             let art = artwork.map { "http://\(me):\(streamPort)/art?v=\($0.count)" }
@@ -424,6 +424,7 @@ final class GroupRelay: Identifiable {
     private func dropSender() {
         guard let sender = engine.takeSender() else { return }
         senderKept = false
+        senderTimeout?.cancel()
         append("AirPlay 2 → Sonos : fin, \(sender.sentPackets) paquets envoyés")
         playingIP = nil
         sender.stop()

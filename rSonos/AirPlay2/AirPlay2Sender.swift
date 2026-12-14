@@ -164,14 +164,16 @@ nonisolated final class AirPlay2Sender {
     }
 
     func setProgress(elapsed: Double, duration: Double) {
-        let now = queue.sync { head }
-        rtsp.async { [self] in
-            guard established, duration > 0 else { return }
-            let current = now
-            let first = current &- UInt32(max(0, elapsed) * Self.sampleRate)
-            let last = first &+ UInt32(duration * Self.sampleRate)
-            let body = Data("progress: \(first)/\(current)/\(last)\r\n".utf8)
-            _ = try? request("SET_PARAMETER", url, body: body, type: "text/parameters", headers: ["RTP-Info": "rtptime=\(current)"])
+        // Lecture de `head` sans attendre la file audio, qui peut rester bloquée sur une écriture.
+        queue.async { [self] in
+            let current = head
+            rtsp.async { [self] in
+                guard established, duration > 0 else { return }
+                let first = current &- UInt32(max(0, elapsed) * Self.sampleRate)
+                let last = first &+ UInt32(duration * Self.sampleRate)
+                let body = Data("progress: \(first)/\(current)/\(last)\r\n".utf8)
+                _ = try? request("SET_PARAMETER", url, body: body, type: "text/parameters", headers: ["RTP-Info": "rtptime=\(current)"])
+            }
         }
     }
 
@@ -476,6 +478,7 @@ nonisolated final class AirPlay2Sender {
         a.sin_port = port.bigEndian
         guard inet_pton(AF_INET, host, &a.sin_addr) == 1 else { throw Failure(errorDescription: "adresse invalide \(host)") }
         let s = socket(AF_INET, SOCK_STREAM, 0)
+        guard s >= 0 else { throw Failure(errorDescription: "socket impossible") }
         var tv = timeval(tv_sec: 5, tv_usec: 0)
         var on: Int32 = 1
         setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))

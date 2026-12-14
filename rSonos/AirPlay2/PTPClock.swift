@@ -47,7 +47,7 @@ nonisolated final class PTPClock {
 
     private func open() throws {
         event = try Self.bind(319)
-        general = try Self.bind(320)
+        do { general = try Self.bind(320) } catch { Darwin.close(event); event = -1; throw error }
         for fd in [event, general] {
             let s = DispatchSource.makeReadSource(fileDescriptor: fd, queue: queue)
             s.setEventHandler { [weak self] in self?.read(fd) }
@@ -70,6 +70,7 @@ nonisolated final class PTPClock {
 
     private static func bind(_ port: UInt16) throws -> Int32 {
         let fd = socket(AF_INET, SOCK_DGRAM, 0)
+        guard fd >= 0 else { throw Failure(errorDescription: "horloge PTP : socket impossible") }
         var on: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &on, socklen_t(MemoryLayout<Int32>.size))
         var s = sockaddr_in()
